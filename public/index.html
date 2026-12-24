@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="Skapa en alldeles egen, illustrerad saga. Välj vad som händer härnäst och se berättelsen växa.">
+  <title>Vad händer nu då? — din saga börjar här</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-wash" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Vad händer nu då? Startsida">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M8 9.5c4.8-2 9.1-1.2 12 1.2 2.9-2.4 7.2-3.2 12-1.2v21c-4.8-2-9.1-1.2-12 1.2-2.9-2.4-7.2-3.2-12-1.2v-21Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 11v20" stroke="currentColor" stroke-width="1.6"/><path d="M11.5 14.5c2-.7 4-.4 5.5.4M11.5 19c2-.7 4-.4 5.5.4m7-4.5c1.5-.8 3.5-1.1 5.5-.4m-5.5 4.9c1.5-.8 3.5-1.1 5.5-.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">lilla <strong>berättarverkstan</strong></span>
+    </a>
+    <div class="topbar-right">
+      <span class="made-for">En saga i taget <span aria-hidden="true">✳</span></span>
+      <button class="button button-quiet top-restart" id="top-restart" type="button" hidden>↺ <span>Ny saga</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-view" id="intro-view">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> EN LITEN VÄRLD, HELT DIN</div>
+          <h1>Allt börjar med<br><span>”tänk om…”</span></h1>
+          <p class="hero-lede">Hitta på en hjälte och en plats. Så börjar en saga som växer för varje val du gör.</p>
+
+          <form class="start-form" id="start-form">
+            <label class="field-label" for="character-input">Vem är sagan om?</label>
+            <div class="input-wrap"><span class="input-icon" aria-hidden="true">✿</span><input id="character-input" name="character" maxlength="160" placeholder="Till exempel: en nyfiken räv med randig halsduk" autocomplete="off" required></div>
+            <label class="field-label setting-label" for="setting-input">Var börjar äventyret?</label>
+            <div class="input-wrap"><span class="input-icon" aria-hidden="true">⌖</span><input id="setting-input" name="setting" maxlength="180" placeholder="Till exempel: i ett bibliotek under havet" autocomplete="off" required></div>
+            <button class="button button-primary start-button" id="start-button" type="submit"><span>Vik upp sagan</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+            <p class="error-message" id="start-error" role="alert" hidden></p>
+          </form>
+
+          <div class="starter-section">
+            <div class="starter-heading"><span>Behöver du en idé?</span><span class="starter-sparkle" aria-hidden="true">✳</span></div>
+            <div class="starter-chips">
+              <button class="starter-chip" type="button" data-character="En liten drake som nyser såpbubblor" data-setting="En hemlig trädgård på taket">Drake & hemlig trädgård <span aria-hidden="true">↗</span></button>
+              <button class="starter-chip" type="button" data-character="Mira, en uppfinningsrik rymdpostiljon" data-setting="En ensam måne med en brevlåda">Rymdpost till månen <span aria-hidden="true">↗</span></button>
+              <button class="starter-chip" type="button" data-character="En modig liten bläckfisk med en ficklampa" data-setting="Ett sjunket slott fullt av sjungande snäckor">Bläckfisken & slottet <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">☼</span> Bara fantasi behövs. Din berättelse stannar i den här fliken.</p>
+        </div>
+
+        <aside class="hero-art" aria-label="En liten räv på äventyr i skymningen">
+          <div class="art-orbit orbit-one" aria-hidden="true"></div><div class="art-orbit orbit-two" aria-hidden="true"></div>
+          <div class="art-sticker sticker-top"><span>DIN</span><strong>SAGA</strong></div>
+          <div class="cover-card">
+            <img src="/cover-art.svg" alt="En räv med röd halsduk står på en mjuk kulle under en stjärnklar himmel" width="560" height="620">
+            <div class="cover-caption"><span>EN SAGOBOK</span><strong>Det lilla<br>stora äventyret</strong><span class="cover-author">börjar med dig <i>✳</i></span></div>
+          </div>
+          <span class="floating-star star-a" aria-hidden="true">✳</span><span class="floating-star star-b" aria-hidden="true">✦</span><span class="floating-star star-c" aria-hidden="true">·</span>
+          <div class="art-note"><span aria-hidden="true">✎</span> En sida i taget</div>
+        </aside>
+      </div>
+      <div class="how-strip"><span class="how-item"><i>01</i> Hitta på en hjälte</span><span class="how-divider" aria-hidden="true"></span><span class="how-item"><i>02</i> Kliv in i en värld</span><span class="how-divider" aria-hidden="true"></span><span class="how-item"><i>03</i> Välj vad som händer sen</span></div>
+      <p class="setup-note" id="setup-note" hidden>Berättarmotorn är inte ansluten ännu. Lägg till <code>OPENAI_API_KEY</code> i <code>.env.local</code> på servern.</p>
+    </section>
+
+    <section class="story-view" id="story-view" hidden>
+      <div class="story-toolbar">
+        <div class="story-breadcrumb"><span class="breadcrumb-dot"></span> DIN SAGOBOK <span class="breadcrumb-slash">/</span> <span id="scene-number">SIDA 01</span></div>
+        <button class="button button-quiet story-restart" id="story-restart" type="button"><span aria-hidden="true">↺</span> Börja om</button>
+      </div>
+      <div class="story-layout">
+        <article class="story-copy">
+          <div class="story-kicker"><span class="story-kicker-star" aria-hidden="true">✳</span> DET HÄR ÄR ER SAGA</div>
+          <h1 class="story-title" id="story-title"></h1>
+          <div class="story-rule"><span></span><i aria-hidden="true">✦</i><span></span></div>
+          <p class="scene-text" id="scene-text"></p>
+          <div class="illustration-mobile" id="illustration-mobile"></div>
+          <section class="choice-section" aria-labelledby="choice-heading">
+            <div class="choice-heading-row"><div><p class="choice-eyebrow">VAD HÄNDER NU DÅ?</p><h2 id="choice-heading">Du bestämmer.</h2></div><span class="choice-doodle" aria-hidden="true">↴</span></div>
+            <div class="choices" id="choices"></div>
+            <div class="custom-divider"><span>eller hitta på själv</span></div>
+            <form class="custom-form" id="custom-form">
+              <label class="sr-only" for="custom-idea">Skriv vad du tycker ska hända härnäst</label>
+              <input id="custom-idea" maxlength="300" placeholder="Skriv din egen idé …" autocomplete="off">
+              <button class="button button-small" type="submit" aria-label="Fortsätt med min idé">Berätta <span aria-hidden="true">↗</span></button>
+            </form>
+            <p class="error-message story-error" id="story-error" role="alert" hidden></p>
+          </section>
+        </article>
+        <aside class="story-art-column">
+          <div class="story-image-frame" id="story-image-frame">
+            <img class="scene-image" id="scene-image" alt="" hidden>
+            <div class="image-placeholder" id="image-placeholder"><div class="placeholder-sky"><span class="placeholder-moon"></span><span class="placeholder-star p-star-one">✦</span><span class="placeholder-star p-star-two">✧</span></div><div class="placeholder-hill hill-back"></div><div class="placeholder-hill hill-front"></div><div class="placeholder-caption">Bilden målas upp …</div></div>
+            <div class="image-stamp" aria-hidden="true"><span>✳</span> ETT ÖGONBLICK UR SAGAN</div>
+          </div>
+          <div class="illustration-error" id="illustration-error" hidden><span>Illustrationen fastnade på vägen.</span><button class="retry-image" id="retry-image" type="button">Försök igen ↗</button></div>
+          <div class="art-footer"><span>✦</span> <span>Illustrerad just för er berättelse</span><span class="art-footer-line"></span></div>
+          <div class="margin-note"><span class="margin-note-icon" aria-hidden="true">✎</span><span>Det finns inget fel val.<br>Bara fler vägar genom sagan.</span></div>
+        </aside>
+      </div>
+      <div class="story-endnote"><span>✦</span> OCH SAGAN FORTSÄTTER <span>✦</span></div>
+    </section>
+  </main>
+
+  <div class="loading-veil" id="loading-veil" hidden aria-live="polite" aria-busy="true">
+    <div class="loading-book"><div class="loading-sparkles" aria-hidden="true">✦　✧　✳</div><div class="loading-spinner" aria-hidden="true"><span></span></div><p class="loading-kicker">ETT LITET ÖGONBLICK</p><h2 id="loading-title">Bläddrar fram en ny värld …</h2><p class="loading-caption" id="loading-caption">En saga håller på att ta form.</p><div class="loading-progress"><span></span></div></div>
+  </div>
+  <footer class="site-footer"><span>Gjord för stora fantasier och små läsare.</span><span aria-hidden="true">✳</span><span>VAD HÄNDER NU DÅ?</span></footer>
+</body>
+</html>

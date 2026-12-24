@@ -1,0 +1,23 @@
+{
+  "name": "whats-next",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An illustrated, choose-your-own-adventure storybook powered by OpenAI Responses API.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check": "node --check server.js && node --check public/app.js && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "openai": "^5.12.2"
+  }
+}
